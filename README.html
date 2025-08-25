@@ -1,0 +1,101 @@
+<h1 id="os-202-examen-machine-de-rattrapage-2025">OS 202 : Examen
+machine de rattrapage 2025</h1>
+<p><strong>Mardi 26 Août 2025</strong></p>
+<p>On s’intéresse ici à calculer la distance minimale entre diverses
+villes connectées par des routes dont on connaît la longueur entre
+villes voisines. On représente cela à l’aide d’un graphe dont les
+sommets sont les villes et les arêtes les routes pour lesquelles on a
+attribué un poids qui correspond à la longueur de la route en km entre
+deux villes.</p>
+<p><strong>Note 1</strong> : Les algorithmes fournis ne sont pas
+optimisés à dessein, afin de conserver un code clair et compréhensible.
+En particulier, on aurait pu ne calculer que la moitié de la matrice
+représentant la carte des distances en observant que cette matrice est
+symétrique. Mais il ne faudra pas à optimiser ceci pour cet examen.</p>
+<p><strong>Note 2</strong> : On rendra un petit rapport sous forme
+markdown, pdf ou word/openoffice en plus des fichiers Python mettant en
+œuvre les algorithmes demandés.</p>
+<h2 id="préambule">Préambule</h2>
+<ul>
+<li><p>Donner le nombre de cœurs de calcul <em>physique</em> présents
+sur la machine sur laquelle vous aller exécuter vos programmes
+parallèles.</p></li>
+<li><p>Quelle est la différence entre les cœurs logiques et les cœurs
+physiques ?</p></li>
+<li><p>Pourquoi est-il important de connaître le nombre de cœurs
+physiques plutôt que de se contenter du nombre de cœurs logiques
+?</p></li>
+</ul>
+<h2
+id="parallélisation-du-calcul-de-la-carte-des-distances">Parallélisation
+du calcul de la carte des distances</h2>
+<p>En utilisant le fichier python <code>carte_distance.py</code>,
+parallélisez avec MPI l’algorithme calculant la matrice de la carte des
+distances entre les villes en distribuant cette matrice sur les
+différents processus.</p>
+<p><strong>Hypothèse</strong> : On suppose ici que le nombre de
+processus est bien inférieur au nombre de villes contenues dans le
+graphe.</p>
+<ul>
+<li><p>Dans quelle catégorie d’algorithme parallèle peut-on ranger cet
+algorithme ?</p></li>
+<li><p>Doit-on s’attendre à une bonne accélération ? Pourquoi ?</p></li>
+<li><p>Calculer l’accélération effective obtenue et présentez la dans un
+tableau (et accessoirement à l’aide d’un graphe si vous en avez
+envie).</p></li>
+</ul>
+<h2
+id="parallélisation-du-calcul-de-la-distance-dune-ville-aux-autres-villes">Parallélisation
+du calcul de la distance d’une ville aux autres villes</h2>
+<p>On veut maintenant paralléliser une version de l’algorithme qui
+permet de calculer uniquement la distance d’une ville à toutes les
+autres.</p>
+<ul>
+<li>Pourquoi ne peut-on plus utiliser la parallélisation précédente
+(question triviale, il n’y a pas de piège !) ?</li>
+</ul>
+<p>L’idée pour paralléliser le code qu’on peut trouver dans
+<code>partition.py</code> est de remarquer que si on connaît pour un
+sous-graphe <span
+class="math inline"><em>G</em><sub><em>s</em></sub></span> la longueur
+du chemin entre tous les nœuds de <span
+class="math inline"><em>G</em><sub><em>s</em></sub></span>, on peut
+calculer la distance d’un nœud r n’appartenant pas à ce sous-graphe avec
+les nœuds <span
+class="math inline"><em>n</em><sub><em>i</em></sub></span> de ce
+sous-graphe à l’aide de :</p>
+<p><span
+class="math display"><em>d</em>(<em>r</em>,<em>n</em><sub><em>i</em></sub>) = min<sub><em>f</em> ∈ ℱ(<em>r</em>)</sub>(<em>d</em>(<em>r</em>,<em>f</em>)+<em>d</em>(<em>f</em>,<em>n</em><sub><em>i</em></sub>))</span></p>
+<p>où <span class="math inline">ℱ(<em>r</em>)</span> sont les nœuds de
+<span class="math inline"><em>G</em><sub><em>s</em></sub></span>
+atteignables en suivant un chemin par <span
+class="math inline"><em>r</em></span> (en passant éventuellement par
+d’autres sous-graphes autres que <span
+class="math inline"><em>G</em><sub><em>s</em></sub></span>).</p>
+<ul>
+<li><strong>Au choix</strong> : Ecrire l’algorithme parallélisé sous
+forme de pseudo-code ou bien mettre en œuvre directement cet algorithme
+en modifiant le fichier python <code>partition.py</code>.</li>
+</ul>
+<p><strong>Remarque</strong> : L’algorithme demandé dans cette partie
+est bien plus coûteux que la version séquentielle, mais permet de mettre
+en place un algorithme qui sera utile dans la prochaine partie. Il est
+donc inutile de calculer ici une quelconque accélération !</p>
+<h2
+id="parallélisation-à-deux-niveaux-du-calcul-de-la-carte-des-distances">Parallélisation
+à deux niveaux du calcul de la carte des distances</h2>
+<p>On veut de nouveau calculer une carte des distances entre les
+différentes villes représentées dans un graphe.</p>
+<p><strong>Hypothèse</strong> : On suppose ici que le nombre de
+processus est bien supérieur au nombre de villes représentées dans le
+graphe.</p>
+<ul>
+<li>Ecrivez sans le détailler un algorithme décrivant votre stratégie
+qui utilisera les deux dernières sections pour paralléliser le code
+lorsque le nombre de processus est <span
+class="math inline"><em>N</em></span> fois plus grand que le nombre de
+villes contenues dans le graphe</li>
+</ul>
+<p><strong>BONUS</strong> : Pour ceux pour qui l’algorithmie parallèle
+n’a plus aucun secret, essayer de mettre en œuvre cet algorithme dans un
+fichier python !</p>
